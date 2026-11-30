@@ -1,0 +1,32 @@
+#!/usr/bin/env python
+
+from venv import create
+from subprocess import run
+from sys import orig_argv
+
+VENV_DIR = ".venv"
+
+virtualenv = create(env_dir=VENV_DIR, with_pip=True)
+
+def shell(command: str):
+    cmd = run(command, shell=True, capture_output=True, encoding="UTF-8")
+
+    print(cmd.stdout)
+    print(cmd.stderr)
+
+shell(f"{VENV_DIR}/bin/pip install PyYAML GitPython")
+
+# Command list comes from pyython docs https://docs.python.org/3/library/venv.html#how-venvs-work
+# Licensed under the Zero Clause BSD License
+print(rf"""Virtualenv created! Activate it using one of the commands below:
+
+| Platform | Shell      | Command to activate virtual environment |
+| -------- | ---------- | --------------------------------------- |
+| POSIX	   | bash/zsh   | $ source {VENV_DIR}/bin/activate             |
+| POSIX    | fish       | $ source {VENV_DIR}/bin/activate.fish        |
+| POSIX    | csh/tcsh   | $ source {VENV_DIR}/bin/activate.csh         |
+| POSIX    | pwsh       | $ {VENV_DIR}/bin/Activate.ps1                |
+| Windows  | cmd.exe    | C:\> {VENV_DIR}\Scripts\activate.bat         |
+| Windows  | PowerShell | PS C:\> {VENV_DIR}\Scripts\Activate.ps1      |
+
+""")
