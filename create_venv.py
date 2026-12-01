@@ -1,20 +1,22 @@
 #!/usr/bin/env python
 
 from venv import create
-from subprocess import run
+from subprocess import run as _run
 from sys import orig_argv
+from pathlib import Path
 
-VENV_DIR = ".venv"
+VENV_DIR = Path(".venv")
 
 virtualenv = create(env_dir=VENV_DIR, with_pip=True)
 
-def shell(command: str):
-    cmd = run(command, shell=True, capture_output=True, encoding="UTF-8")
+def run(args: list[str]):
+    cmd = _run(args, capture_output=True, encoding="UTF-8")
 
     print(cmd.stdout)
     print(cmd.stderr)
 
-shell(f"{VENV_DIR}/bin/pip install PyYAML GitPython")
+
+run([f"{VENV_DIR.absolute()}/bin/pip", "install", "PyYAML", "GitPython"])
 
 # Command list comes from pyython docs https://docs.python.org/3/library/venv.html#how-venvs-work
 # Licensed under the Zero Clause BSD License
