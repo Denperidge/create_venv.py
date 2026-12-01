@@ -24,7 +24,7 @@ def main():
 
     | Platform | Shell      | Command to activate virtual environment |
     | -------- | ---------- | --------------------------------------- |
-    | POSIX	   | bash/zsh   | $ source {VENV_DIR}/bin/activate             |
+    | POSIX    | bash/zsh   | $ source {VENV_DIR}/bin/activate             |
     | POSIX    | fish       | $ source {VENV_DIR}/bin/activate.fish        |
     | POSIX    | csh/tcsh   | $ source {VENV_DIR}/bin/activate.csh         |
     | POSIX    | pwsh       | $ {VENV_DIR}/bin/Activate.ps1                |
