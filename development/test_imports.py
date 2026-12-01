@@ -1,5 +1,5 @@
-from urllib3 import request
+import vermin as V
 
-print(type(request))
-assert request
+print(type(V))
+assert V
 

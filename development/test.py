@@ -25,7 +25,7 @@ def _test_non_venv():
 
     assert proc.returncode == 1
     assert not proc.stdout
-    assert "No module named 'urllib3'" in proc.stderr
+    assert "No module named 'vermin'" in proc.stderr
     
     print("SUCCESS: non-venv fails as expected")
 
@@ -41,7 +41,7 @@ def _test_venv():
     
     assert proc.returncode == 0
     assert not proc.stderr
-    assert proc.stdout == "<class 'function'>\n"
+    assert proc.stdout == "<class 'module'>\n"
     
     print("SUCCESS: env succeeds as expected")
 
