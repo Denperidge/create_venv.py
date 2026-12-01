@@ -21,6 +21,8 @@ def run(args: list[str]):
 def _test_non_venv():
     proc = run(["python", "test_imports.py"])
 
+    print(proc)
+
     assert proc.returncode == 1
     assert not proc.stdout
     assert "No module named 'urllib3'" in proc.stderr
@@ -34,6 +36,8 @@ def _remove_old_venv():
 
 def _test_venv():
     proc = run([str(venv_dir.joinpath("bin/python")), "test_imports.py"])
+
+    print(proc)
     
     assert proc.returncode == 0
     assert not proc.stderr
