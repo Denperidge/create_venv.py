@@ -27,7 +27,7 @@ def _test_non_venv():
     assert not proc.stdout
     assert "No module named 'vermin'" in proc.stderr
     
-    print("SUCCESS: non-venv fails as expected")
+    print("SUCCESS: non-venv fails as expected\n")
 
 def _remove_old_venv():
     if venv_dir.exists():
@@ -43,7 +43,22 @@ def _test_venv():
     assert not proc.stderr
     assert proc.stdout == "<class 'module'>\n"
     
-    print("SUCCESS: env succeeds as expected")
+    print("SUCCESS: venv python behaves as expected\n")
+
+def _test_activation():
+    proc = run([
+        "/usr/bin/env",
+        "bash", "-c",
+        "source " + str(venv_dir.joinpath("bin/activate"))
+    ])
+
+    print(proc)
+
+    assert proc.returncode == 0
+    assert not proc.stderr
+    assert not proc.stdout
+
+    print("SUCCESS: venv activates as expected\n")
 
 
 def test():
@@ -54,6 +69,7 @@ def test():
     run(["python", "../create_venv.py"])
 
     _test_venv()
+    _test_activation()
 
 if __name__ == "__main__":
     test()
