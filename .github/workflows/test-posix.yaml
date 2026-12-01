@@ -1,18 +1,15 @@
 on:
-  workflow_dispatch:
-  push:
-    paths:
-      - "**.py"
+  workflow_call:
+    inputs:
+      os:
+        required: true
+        type: string
 
 jobs:
   test:
-    strategy:
-      matrix:
-        os: [ ubuntu-latest, macos-latest ]
-        
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ inputs.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       
       - name: Run tests
         run: python test.py

@@ -1,0 +1,11 @@
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "**.py"
+jobs:
+  test:
+    uses: ./.github/workflows/test-posix.yaml
+    with:
+      os: ubuntu-latest 
+

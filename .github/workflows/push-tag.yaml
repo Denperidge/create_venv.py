@@ -1,0 +1,17 @@
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "*"
+    
+jobs:
+  test-ubuntu:
+    uses: ./.github/workflows/test-posix.yaml
+    with:
+      os: ubuntu-latest 
+
+  test-macos:
+    uses: ./.github/workflows/test-posix.yaml
+    with:
+      os: macos-latest
+
