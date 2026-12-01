@@ -1,0 +1,19 @@
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - **.py
+
+jobs:
+  test:
+    runs-on:
+      - macos-latest
+      - ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      
+      - name: Run tests
+        run: python test.py
+        working-directory: development/
+  
+  
