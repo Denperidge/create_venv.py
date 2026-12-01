@@ -16,7 +16,8 @@ def run(args: list[str]):
 def main():
     virtualenv = create(env_dir=VENV_DIR, with_pip=True)
 
-    run([f"{VENV_DIR.absolute()}/bin/pip", "install", "PyYAML", "GitPython"])
+    if Path("requirements.txt").exists():
+        run([f"{VENV_DIR.absolute()}/bin/pip", "install", "-r", "requirements.txt"])
 
     # Command list comes from pyython docs https://docs.python.org/3/library/venv.html#how-venvs-work
     # Licensed under the Zero Clause BSD License
