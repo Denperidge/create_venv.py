@@ -5,6 +5,7 @@ A cross-platform, beginner friendly venv creator
 - Simple usage: `python create_venv.py` (no more `python -m venv .venv`)
 - Creates a venv in the same standard spot for every user at `.venv` (no more inconsistent setups)
 - Runs on any OS/Shell (no more setup_venv.sh that basically runs only on bash)
+- If there is a `requirement.txt` file in your cwd, automatically installs them (no more `pip install -r requirements.txt` step)
 - Shows how to activate the venv on any OS/Shell (no more looking in docs how to)
 - Small & easy to customise script
 
